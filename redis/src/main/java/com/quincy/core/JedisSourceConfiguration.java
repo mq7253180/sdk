@@ -8,6 +8,8 @@ import java.util.Set;
 import javax.annotation.PreDestroy;
 
 import org.apache.commons.pool2.impl.GenericObjectPoolConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -17,7 +19,6 @@ import com.quincy.core.redis.JedisSource;
 import com.quincy.core.redis.QuincyJedis;
 import com.quincy.core.redis.RedisConstants;
 
-import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.HostAndPort;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisCluster;
@@ -25,9 +26,9 @@ import redis.clients.jedis.JedisPool;
 import redis.clients.jedis.JedisSentinelPool;
 import redis.clients.jedis.util.Pool;
 
-@Slf4j
 @Configuration
 public class JedisSourceConfiguration {
+	private final static Logger log = LoggerFactory.getLogger(JedisSourceConfiguration.class);
 	@Value("${spring.application.name}")
 	private String applicationName;
 	@Value("#{'${redis.nodes}'.split(',')}")

@@ -9,6 +9,8 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.annotation.Order;
@@ -22,16 +24,15 @@ import com.quincy.sdk.annotation.JedisSupport;
 import com.quincy.sdk.helper.AopHelper;
 import com.quincy.sdk.helper.CommonHelper;
 
-import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisCluster;
 import redis.clients.jedis.Transaction;
 
-@Slf4j
 @Order(5)
 @Aspect
 @Component
 public class JedisSupportAop {
+	private final static Logger log = LoggerFactory.getLogger(JedisSupportAop.class);
 	private final static String MSG_TX_NOT_SUPPORTED = "Redis transaction can not be supported in cluster mode.";
 	@Autowired
 	@Qualifier(RedisConstants.BEAN_NAME_SYS_JEDIS_SOURCE)

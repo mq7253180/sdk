@@ -15,6 +15,8 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,14 +41,11 @@ import com.quincy.sdk.annotation.transaction.ReferenceTo;
 import com.quincy.sdk.helper.AopHelper;
 import com.quincy.sdk.helper.CommonHelper;
 
-import lombok.Data;
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Order(8)
 @Aspect
 @Component
 public class DistributedTransactionAop implements DTransactionOptRegistry {
+	private final static Logger log = LoggerFactory.getLogger(DistributedTransactionAop.class);
 	private final static ThreadLocal<List<TransactionAtomic>> atomicsHolder = new ThreadLocal<List<TransactionAtomic>>();
 	private final static ThreadLocal<Boolean> inTransactionHolder = new ThreadLocal<Boolean>();
 	private final static ThreadLocal<Boolean> inOrderHolder = new ThreadLocal<Boolean>();
@@ -202,10 +201,22 @@ public class DistributedTransactionAop implements DTransactionOptRegistry {
 	private final static long ASYNC_WAIT_TIME_MILLIS = 50;
 //	private final static int MAX_ASYNC_WAIT_TIMES = 200;
 
-	@Data
 	private class CountHolder {
 		private int success;
 		private int failure;
+
+		public int getSuccess() {
+			return success;
+		}
+		public void setSuccess(int success) {
+			this.success = success;
+		}
+		public int getFailure() {
+			return failure;
+		}
+		public void setFailure(int failure) {
+			this.failure = failure;
+		}
 	}
 	/**
 	 * 调重试或撤消方法

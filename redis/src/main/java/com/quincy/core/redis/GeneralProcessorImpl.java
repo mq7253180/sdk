@@ -1,5 +1,7 @@
 package com.quincy.core.redis;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -7,13 +9,12 @@ import org.springframework.stereotype.Component;
 
 import com.quincy.sdk.RedisProcessor;
 
-import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.params.SetParams;
 
-@Slf4j
 @Component
 public class GeneralProcessorImpl implements RedisProcessor {
+	private final static Logger log = LoggerFactory.getLogger(GeneralProcessorImpl.class);
 	@Autowired
 	@Qualifier(RedisConstants.BEAN_NAME_SYS_JEDIS_SOURCE)
 	private JedisSource jedisSource;

@@ -18,6 +18,8 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,11 +29,9 @@ import com.quincy.core.InnerConstants;
 import com.quincy.sdk.EmailService;
 import com.quincy.sdk.helper.CommonHelper;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Service
 public class EmailServiceImpl implements EmailService {
+	private final static Logger log = LoggerFactory.getLogger(EmailServiceImpl.class);
 	@Autowired
 	@Qualifier(InnerConstants.BEAN_NAME_SYS_THREAD_POOL)
 	private ThreadPoolExecutor threadPoolExecutor;

@@ -7,6 +7,8 @@ import java.util.HashMap;
 
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
@@ -14,16 +16,15 @@ import org.springframework.core.annotation.Order;
 import com.quincy.sdk.AbstractAliveThread;
 import com.quincy.sdk.annotation.Synchronized;
 
-import lombok.extern.slf4j.Slf4j;
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisClientConfig;
 import redis.clients.jedis.JedisPubSub;
 
-@Slf4j
 @Order(4)
 @Aspect
 @Component
 public class SynchronizedAop extends JedisNeededBaseAop<Synchronized> {
+	private final static Logger log = LoggerFactory.getLogger(SynchronizedAop.class);
 	private final static String KEY_PREFIX = "synchronization:";
 	private final static String LOCK_KEY_PREFIX = KEY_PREFIX+"lock:";
 	private final static String TOPIC_KEY_PREFIX = KEY_PREFIX+"topic:";

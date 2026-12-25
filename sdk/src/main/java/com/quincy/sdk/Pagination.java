@@ -1,8 +1,5 @@
 package com.quincy.sdk;
 
-import lombok.Data;
-
-@Data
 public class Pagination {
 	private Integer count;
 	private Object data;
@@ -20,5 +17,42 @@ public class Pagination {
 		int remainder = count%size;
 		if(remainder>0)
 			this.pages++;
+	}
+
+	public Integer getCount() {
+		return count;
+	}
+	public void setCount(Integer count) {
+		this.count = count;
+	}
+	public Object getData() {
+		return data;
+	}
+	public void setData(Object data) {
+		this.data = data;
+	}
+	public Integer getFrom() {
+		return from;
+	}
+	public void setFrom(Integer from) {
+		this.from = from;
+	}
+	public Integer getTo() {
+		return to;
+	}
+	public void setTo(Integer to) {
+		this.to = to;
+	}
+	public Integer getPages() {
+		return pages;
+	}
+	public void setPages(Integer pages) {
+		this.pages = pages;
+	}
+	public Integer getPage() {
+		return page;
+	}
+	public void setPage(Integer page) {
+		this.page = page;
 	}
 }

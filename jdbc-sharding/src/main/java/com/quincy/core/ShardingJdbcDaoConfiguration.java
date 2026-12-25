@@ -29,6 +29,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.ThreadPoolExecutor;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
@@ -45,11 +47,9 @@ import com.quincy.sdk.annotation.sharding.ExecuteQuery;
 import com.quincy.sdk.annotation.sharding.ExecuteUpdate;
 import com.quincy.sdk.annotation.sharding.ShardingKeyToSkip;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Configuration
 public class ShardingJdbcDaoConfiguration implements BeanDefinitionRegistryPostProcessor, ShardingJdbcDao {
+	private final static Logger log = LoggerFactory.getLogger(ShardingJdbcDaoConfiguration.class);
 	private RoutingDataSource dataSource;
 	private Map<Class<?>, Map<String, Method>> classMethodMap;
 	private ThreadPoolExecutor threadPoolExecutor;

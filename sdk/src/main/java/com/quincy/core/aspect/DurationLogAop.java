@@ -4,18 +4,18 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import com.quincy.sdk.helper.CommonHelper;
 
-import lombok.extern.slf4j.Slf4j;
-
-@Slf4j
 @Order(1)
 @Aspect
 @Component
 public class DurationLogAop {
+	private final static Logger log = LoggerFactory.getLogger(DurationLogAop.class);
 	@Pointcut("@annotation(com.quincy.sdk.annotation.DurationLog)")
     public void pointCut() {}
 
